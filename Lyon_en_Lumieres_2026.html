@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#131221">
+<meta name="description" content="Localisez les œuvres de la Fête des Lumières 2026 à Lyon et composez votre parcours à pied ou avec TCL.">
+<title>Lyon en Lumières · Carte des œuvres 2026</title>
+<style>
+:root{color-scheme:dark;--base:#131221;--panel:#1c192c;--card:#242139;--line:#39344c;--ink:#faf6ff;--muted:#c0b9d1;--pink:#ff8dac;--peach:#ffb5a5;--cyan:#68e0ee;--map:#191b25}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer;color:inherit}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}[hidden]{display:none!important}.top{min-height:84px;display:flex;align-items:center;justify-content:space-between;padding:15px clamp(18px,4vw,48px);border-bottom:1px solid var(--line);gap:12px;background:var(--base)}.brand{display:flex;align-items:center;gap:14px}.star{display:grid;place-items:center;width:45px;height:45px;border-radius:14px;color:#251830;background:linear-gradient(145deg,var(--peach),var(--pink));font-size:29px;flex-shrink:0}.brand h1{font-size:clamp(20px,3vw,26px);letter-spacing:-.05em;line-height:1.04;margin:0 0 5px}.brand p{font-size:13px;margin:0;color:var(--muted)}.brand p span{color:var(--pink)}.header-link{padding:9px 13px;border:1px solid var(--line);border-radius:9px;font-size:14px;text-decoration:none;text-align:center}.header-link:hover,.map-tools button:hover{border-color:var(--pink)}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(365px,405px);height:calc(100dvh - 84px);min-height:490px}.map-area{position:relative;min-width:0;min-height:360px;background:var(--map);isolation:isolate}#map{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(ellipse at center,#282b3c,#161924)}#map.dragging{cursor:grabbing}.tile-layer,.pin-layer,.map-canvas{position:absolute;inset:0;pointer-events:none}.tile-layer img{position:absolute;width:256px;height:256px;user-select:none}.map-canvas{width:100%;height:100%}.pin{pointer-events:auto;position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:29px;height:29px;border:2px solid #ffc7d9;border-radius:50%;background:#c74172;color:#fff;font-size:12px;font-weight:800;box-shadow:0 0 0 3px #20142c99,0 1px 9px #0f0b20;line-height:1;padding:0;z-index:1}.pin.park{background:#713fac;border-color:#e4c5ff}.pin.mobile-show{border-style:dashed}.pin.route-stop{background:#d16d51;border-color:#ffe2ae}.pin.active,.pin:hover,.pin:focus-visible{z-index:5;background:var(--pink);border-color:#fff;color:#2b192b;box-shadow:0 0 0 5px #ff8dac55}.map-tag,.map-key,.attribution,.map-tools{position:absolute;z-index:6}.map-tag,.map-key{background:#171523ec;border:1px solid #484357;border-radius:10px;padding:8px 11px;font-size:13px}.map-tag{left:16px;top:15px}.map-tag span,.key-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pink);margin-right:5px}.map-key{bottom:22px;left:16px;color:#ece5f5}.gps-key{background:var(--cyan);margin-left:7px}.attribution{font-size:11px;right:4px;bottom:2px;background:#141322d9;padding:1px 5px}.map-tools{top:14px;right:15px;display:grid;gap:6px}.map-tools button{border:1px solid #4d475d;border-radius:10px;background:#171523ee;width:42px;height:42px;font-size:23px}
+.panel{background:var(--panel);overflow-y:auto;border-left:1px solid var(--line);scrollbar-color:#514665 var(--panel)}.intro,.panel-body{padding:23px 20px}.kicker{color:var(--pink);letter-spacing:.13em;font-weight:750;font-size:13px;margin:0 0 4px}.intro h2{margin:0 0 15px;font-size:34px;letter-spacing:-.062em;line-height:1.05}.location,.primary{width:100%;border:0;border-radius:10px;font-weight:780;min-height:46px}.location{background:#35314a;color:#fff;border:1px solid #584b6a;text-align:left;padding:7px 12px}.location span:first-child{margin-right:7px;color:var(--cyan);font-size:20px;vertical-align:-1px}.location:hover{background:#453b59}#gps-status{color:var(--muted);font-size:14px;margin:7px 0 0}.manual{font-size:14px;margin-top:8px;color:var(--muted)}summary{cursor:pointer}.manual select{width:100%;margin-top:7px}.tabs{display:flex;border-bottom:1px solid var(--line);padding:0 12px;gap:2px}.tabs button{border:0;border-bottom:2px solid transparent;background:none;min-height:44px;padding:6px 8px;white-space:nowrap;color:var(--muted);font-weight:650;font-size:14px;flex:1}.tabs button[aria-pressed=true]{color:var(--pink);border-bottom-color:var(--pink)}#count{background:#50304a;color:#ffd3e2;border-radius:20px;padding:1px 5px}.panel-body{padding-top:16px}.list-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:8px}.list-head h3{margin:0;font-size:16px}.list-head span{white-space:nowrap;color:var(--muted);font-size:13px}.filter input,select{border:1px solid var(--line);background:#201c31;color:var(--ink);border-radius:8px;padding:8px 9px}.filter input{width:100%;margin-bottom:13px}.item{display:flex;gap:5px;margin:5px 0;background:#252139;border:1px solid #36304b;border-radius:10px;overflow:hidden;align-items:stretch}.item:hover,.item.current{border-color:#ab6589}.item-main{padding:8px;display:flex;align-items:center;gap:9px;border:0;background:none;text-align:left;min-width:0;flex:1}.item strong,.item small{display:block}.item strong{font-size:14px;line-height:1.2}.item small{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.2}.number{flex-shrink:0;min-width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:#60344f;color:#ffd1e1;font-size:13px;font-weight:750}.item-action{margin:4px;border:0;border-radius:8px;background:#39324e;min-width:39px;font-size:20px;line-height:1}.item-action[aria-pressed=true]{background:#573449;color:#ffc2d4}.distance{margin-left:auto;color:var(--cyan);font-size:13px;white-space:nowrap}.selection,.planner{padding:13px;border:1px solid var(--line);background:#211d33;border-radius:12px;margin:0 0 14px}.selection h3,.planner h4{margin:0 0 3px}.selection p,.planner p{margin:6px 0;font-size:14px;color:var(--muted)}.selection-head{display:flex;justify-content:space-between;gap:8px}.close{background:none;border:0;font-size:20px;color:var(--muted);align-self:flex-start;line-height:1;padding:2px 6px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.secondary,.actions a{display:inline-block;border:1px solid #59506e;background:#2d2742;border-radius:8px;text-decoration:none;text-align:center;font-size:14px;padding:8px 10px;color:#fbedfc}.actions a.main-action{background:#4b2d49;border-color:#805473}.official{font-size:13px;color:#e3cce4}.planner{margin-top:16px}.settings{display:flex;justify-content:space-between;gap:6px;margin-bottom:10px;align-items:flex-end}.settings fieldset{margin:0;padding:0;border:0;min-width:0}.settings legend,.evening{font-size:13px;color:var(--muted);font-weight:600}.mode{display:flex;gap:3px;margin-top:5px}.mode label{position:relative;display:grid;place-items:center;padding:7px 8px;cursor:pointer;background:#2e2942;border:1px solid #443b57;border-radius:8px;font-size:13px;white-space:nowrap}.mode label:has(:checked){background:#5b3250;border-color:#9c587a;color:#ffd4e2}.mode label:has(:focus-visible){outline:2px solid var(--cyan)}.mode input{position:absolute;opacity:0;width:1px}.evening select{display:block;margin-top:4px;font-size:13px;padding:7px 5px}.primary{background:linear-gradient(100deg,var(--pink),var(--peach));color:#291624}.primary:hover{filter:brightness(1.09)}button:disabled{opacity:.55;cursor:wait}.empty{padding:10px 0;color:var(--muted);font-size:14px}.plan-order{padding-left:22px;margin:8px 0;font-size:14px}.plan-order li{margin:4px 0}.link-button{padding:0;border:0;background:none;text-align:left;text-decoration:underline;font-size:inherit;color:#ffd0dd}.plan-label{display:block;margin-top:9px;color:var(--cyan);font-size:14px;font-weight:650}.note{border-left:2px solid var(--pink);padding-left:8px}footer{color:var(--muted);font-size:13px}footer a{color:#e6cde9}footer p{margin:9px 0}
+@media(max-width:760px){.top{min-height:72px;padding:11px 14px}.brand{gap:9px}.star{height:36px;width:36px;border-radius:10px;font-size:22px}.brand p{font-size:12px}.header-link{font-size:12px;padding:6px 7px}main{display:flex;flex-direction:column;height:auto;min-height:0}.map-area{height:45dvh;min-height:255px;max-height:430px}.panel{border:0;border-top:1px solid var(--line);overflow:visible}.intro,.panel-body{padding-left:14px;padding-right:14px}.intro{padding-top:17px;padding-bottom:13px}.intro h2{font-size:29px}.map-tag,.map-key{left:8px}.map-tag{top:8px}.map-key{bottom:17px}.map-tools{right:8px;top:8px}.map-tools button{height:37px;width:37px}.pin{width:25px;height:25px;font-size:11px}}
+.planner{margin-top:0}.selection+.planner{margin-top:0}footer{margin-top:18px}.plan-order [aria-current=step]{font-weight:750;color:#fff}.map-area:focus-within .map-tools button:focus-visible{outline-offset:1px}
+
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="star" aria-hidden="true">✦</span><div><h1>Lyon en Lumières</h1><p>5–8 décembre 2026 <span>·</span> Lyon &amp; Villeurbanne</p></div></div>
+  <a class="header-link" href="https://www.fetedeslumieres.lyon.fr/fr/edition/edition-2026" target="_blank" rel="noopener">Programme officiel</a>
+</header>
+<main>
+<section class="map-area" aria-label="Carte interactive des œuvres">
+  <div id="map" aria-label="Carte de Lyon"></div>
+  <div class="map-tag"><span></span> <b>27 œuvres</b> au programme</div>
+  <div class="map-tools">
+    <button id="zoom-in" aria-label="Agrandir la carte" title="Zoom avant">+</button>
+    <button id="zoom-out" aria-label="Réduire la carte" title="Zoom arrière">−</button>
+    <button id="overview" aria-label="Voir toutes les œuvres" title="Voir toutes les œuvres">▣</button>
+  </div>
+  <div class="map-key"><span class="key-dot"></span>Œuvre <span class="key-dot gps-key"></span>Ta position</div>
+  <div class="attribution"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="https://carto.com/attributions" target="_blank" rel="noopener">© CARTO</a></div>
+</section>
+<aside class="panel">
+  <section class="intro">
+    <p class="kicker">FÊTE DES LUMIÈRES 2026</p>
+    <h2>Où aller ce soir ?</h2>
+    <button id="locate" class="location"><span aria-hidden="true">◎</span> <span id="locate-label">Activer ma position</span></button>
+    <p id="gps-status" aria-live="polite">Active le GPS pour classer les œuvres autour de toi.</p>
+    <details class="manual"><summary>Choisir un point de départ</summary><select id="start" aria-label="Point de départ"><option value="">Sélectionner un lieu</option></select></details>
+  </section>
+  <nav class="tabs" aria-label="Vues de la carte">
+    <button id="near-tab" aria-pressed="true">À proximité</button>
+    <button id="all-tab" aria-pressed="false">Toutes les œuvres</button>
+    <button id="tour-tab" aria-pressed="false">Ma tournée <span id="count" hidden></span></button>
+  </nav>
+  <div class="panel-body">
+    <section id="selection" class="selection" hidden></section>
+    <section class="planner" aria-label="Planification de la tournée">
+      <div class="settings">
+        <fieldset><legend>Mode de déplacement</legend><div class="mode"><label><input type="radio" name="mode" value="walk" checked>À pied</label><label><input type="radio" name="mode" value="transit">Marche + TCL</label></div></fieldset>
+        <label class="evening">Soirée<select id="day"><option value="5">Sam. 5 déc.</option><option value="6">Dim. 6 déc.</option><option value="7">Lun. 7 déc.</option><option value="8">Mar. 8 déc.</option></select></label>
+      </div>
+      <button id="optimize" class="primary">Proposer une tournée optimisée</button>
+      <div id="plan" aria-live="polite" hidden></div>
+    </section>
+    <div id="controls">
+      <div class="filter"><input type="search" id="search" placeholder="Rechercher une œuvre ou un lieu" aria-label="Rechercher une œuvre ou un lieu" hidden></div>
+      <div class="list-head"><h3 id="list-title">Les œuvres autour de toi</h3><span id="list-sub"></span></div>
+      <div id="list"></div>
+    </div>
+    <footer>
+      <p>Horaires habituels de 19 h à 23 h, et de 18 h à 22 h le dimanche. Les horaires particuliers figurent dans les fiches.</p>
+      <a href="https://www.fetedeslumieres.lyon.fr/fr/page/se-deplacer-dans-lyon" target="_blank" rel="noopener">Accès et passerelles fermées</a> <span>·</span> <a href="https://www.tcl.fr/fete-des-lumieres-avec-tcl-2026/le-reseau-tcl-sadapte-pendant-la-fete-des-lumieres" target="_blank" rel="noopener">Infos spéciales TCL</a>
+      <p>Tracés piétons <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">OSRM / FOSSGIS</a> · <a href="https://www.openstreetmap.org/edit#map=15/45.766/4.837" target="_blank" rel="noopener">Corriger la carte</a></p>
+      <p>Le GPS sert à classer les œuvres sur ton appareil. Lors du calcul ou du guidage, le départ et la destination sont transmis au service d’itinéraire choisi.</p>
+    </footer>
+  </div>
+</aside>
+</main>
+<script>
+"use strict";
+const works = [
+  {
+    "id": 1,
+    "title": "Nouvelle vague",
+    "place": "Gare Saint-Paul",
+    "area": "Vieux Lyon",
+    "p": [
+      45.7660373,
+      4.8268479
+    ],
+    "slug": "nouvelle-vague-2026"
+  },
+  {
+    "id": 2,
+    "title": "Saltatio Nuphaearum",
+    "place": "Cour de Gadagne",
+    "area": "Vieux Lyon",
+    "p": [
+      45.7641008,
+      4.8272792
+    ],
+    "slug": "saltatio-nuphaearum"
+  },
+  {
+    "id": 3,
+    "title": "S.E.P.T.E.M.",
+    "place": "Cathédrale Saint-Jean",
+    "area": "Vieux Lyon",
+    "p": [
+      45.7600196,
+      4.8259564
+    ],
+    "slug": "septem"
+  },
+  {
+    "id": 4,
+    "title": "Vibraa",
+    "place": "Colline de Fourvière · point de vue côté Saône",
+    "area": "Vieux Lyon",
+    "p": [
+      45.7601252,
+      4.8302539
+    ],
+    "slug": "vibraa"
+  },
+  {
+    "id": 5,
+    "title": "Twist & Shine",
+    "place": "Place Bellecour",
+    "area": "Presqu’île",
+    "p": [
+      45.758442,
+      4.8310389
+    ],
+    "slug": "twist-shine"
+  },
+  {
+    "id": 6,
+    "title": "Pacific Palisades",
+    "place": "Fondation Bullukian",
+    "area": "Presqu’île",
+    "p": [
+      45.7567838,
+      4.8312067
+    ],
+    "slug": "pacific-palisades"
+  },
+  {
+    "id": 7,
+    "title": "Mission Lumignons, destination NGC2392",
+    "place": "Place Bellecour",
+    "area": "Presqu’île",
+    "p": [
+      45.7576254,
+      4.8331531
+    ],
+    "slug": "mission-lumignons-destination-ngc2392"
+  },
+  {
+    "id": 8,
+    "title": "La lumière de la vitesse",
+    "place": "Place Antonin Poncet",
+    "area": "Presqu’île",
+    "p": [
+      45.7562591,
+      4.835065
+    ],
+    "slug": "la-lumiere-de-la-vitesse"
+  },
+  {
+    "id": 9,
+    "title": "Countdown",
+    "place": "Berges du Rhône",
+    "area": "Berges du Rhône",
+    "p": [
+      45.759727,
+      4.8407112
+    ],
+    "slug": "countdown"
+  },
+  {
+    "id": 10,
+    "title": "Harp (la théorie des cordes)",
+    "place": "Place de la République",
+    "area": "Presqu’île",
+    "p": [
+      45.7604854,
+      4.8356497
+    ],
+    "slug": "harp-la-theorie-des-cordes"
+  },
+  {
+    "id": 11,
+    "title": "Level Up",
+    "place": "Place des Jacobins",
+    "area": "Presqu’île",
+    "p": [
+      45.7605105,
+      4.8335614
+    ],
+    "slug": "level-up"
+  },
+  {
+    "id": 12,
+    "title": "Echoes of Ice",
+    "place": "Quartier Grolée",
+    "area": "Presqu’île",
+    "p": [
+      45.761751,
+      4.8368752
+    ],
+    "slug": "echoes-ice"
+  },
+  {
+    "id": 13,
+    "title": "Paseo d’hiver",
+    "place": "Rue de la République",
+    "area": "Presqu’île",
+    "p": [
+      45.7629054,
+      4.8357914
+    ],
+    "slug": "paseo-dhiver-2026"
+  },
+  {
+    "id": 14,
+    "title": "Candelum",
+    "place": "Place d’Albon",
+    "area": "Presqu’île",
+    "p": [
+      45.7646488,
+      4.8322553
+    ],
+    "slug": "candelum"
+  },
+  {
+    "id": 15,
+    "title": "GEO, machine lumineuse",
+    "place": "Quai Saint-Antoine",
+    "area": "Presqu’île",
+    "p": [
+      45.7648372,
+      4.8317299
+    ],
+    "slug": "geo-machine-lumineuse"
+  },
+  {
+    "id": 16,
+    "title": "Le Carnaval des Animaux",
+    "place": "Place des Terreaux",
+    "area": "Presqu’île",
+    "p": [
+      45.7675616,
+      4.833859
+    ],
+    "slug": "le-carnaval-des-animaux"
+  },
+  {
+    "id": 17,
+    "title": "Liquid Tiles",
+    "place": "Place Sathonay",
+    "area": "Presqu’île",
+    "p": [
+      45.7690563,
+      4.8303894
+    ],
+    "slug": "liquid-tiles"
+  },
+  {
+    "id": 18,
+    "title": "Sentinels (Underwater)",
+    "place": "Place Louis Pradel",
+    "area": "Presqu’île",
+    "p": [
+      45.7683231,
+      4.8369017
+    ],
+    "slug": "sentinels-underwater"
+  },
+  {
+    "id": 19,
+    "title": "Livingaze",
+    "place": "Parc de la Tête d’Or",
+    "area": "Tête d’Or",
+    "p": [
+      45.775741,
+      4.8492562
+    ],
+    "slug": "livingaze"
+  },
+  {
+    "id": 20,
+    "title": "Whispering Mountains",
+    "place": "Parc de la Tête d’Or",
+    "area": "Tête d’Or",
+    "p": [
+      45.7765876,
+      4.8500418
+    ],
+    "slug": "whispering-mountains"
+  },
+  {
+    "id": 21,
+    "title": "Sunflowers for Vincent van Gogh",
+    "place": "Parc de la Tête d’Or",
+    "area": "Tête d’Or",
+    "p": [
+      45.7787284,
+      4.8470263
+    ],
+    "slug": "sunflowers-vincent-van-gogh"
+  },
+  {
+    "id": 22,
+    "title": "1 000 K...Δ",
+    "place": "Parc de la Tête d’Or",
+    "area": "Tête d’Or",
+    "p": [
+      45.7813594,
+      4.8491866
+    ],
+    "slug": "1-000-k-delta"
+  },
+  {
+    "id": 23,
+    "title": "La roseraie aux oiseaux",
+    "place": "Parc de la Tête d’Or",
+    "area": "Tête d’Or",
+    "p": [
+      45.78225,
+      4.8506874
+    ],
+    "slug": "la-roseraie-aux-oiseaux"
+  },
+  {
+    "id": 24,
+    "title": "The Living Lamp Posts",
+    "place": "Boulevard des Belges",
+    "area": "Tête d’Or",
+    "p": [
+      45.7753195,
+      4.8506117
+    ],
+    "slug": "living-lamp-posts"
+  },
+  {
+    "id": 25,
+    "title": "Strobilophones",
+    "place": "Quais de Saône",
+    "area": "Presqu’île",
+    "p": [
+      45.7646659,
+      4.8317617
+    ],
+    "slug": "strobilophones"
+  },
+  {
+    "id": 26,
+    "title": "Région des Lumières à Fourvière",
+    "place": "Basilique de Fourvière",
+    "area": "Vieux Lyon",
+    "p": [
+      45.7623538,
+      4.8217867
+    ],
+    "slug": "region-des-lumieres-fourviere-2026"
+  },
+  {
+    "id": 27,
+    "title": "Saint-Saëns, le Carnaval immersif",
+    "place": "Studio 24 · Pôle PIXEL",
+    "area": "Villeurbanne",
+    "p": [
+      45.7575979,
+      4.8985825
+    ],
+    "slug": "saint-saens-le-carnaval-immersif"
+  }
+];
+const tileSize = 256;
+function project([lat, lon], zoom) {
+  const scale = tileSize * 2 ** zoom;
+  const sine = Math.sin(Math.max(-85, Math.min(85, lat)) * Math.PI / 180);
+  return [(lon + 180) * scale / 360, (0.5 - Math.log((1 + sine) / (1 - sine)) / (4 * Math.PI)) * scale];
+}
+function unproject([x, y], zoom) {
+  const scale = tileSize * 2 ** zoom;
+  return [Math.atan(Math.sinh(Math.PI * (1 - 2 * y / scale))) * 180 / Math.PI, x * 360 / scale - 180];
+}
+function createMap(root, works, onSelect) {
+  const tiles = document.createElement('div');
+  const canvas = document.createElement('canvas');
+  const pins = document.createElement('div');
+  tiles.className = 'tile-layer';
+  canvas.className = 'map-canvas';
+  pins.className = 'pin-layer';
+  canvas.setAttribute('aria-hidden', 'true');
+  root.append(tiles, canvas, pins);
+
+  const buttons = new Map(works.map(work => {
+    const button = document.createElement('button');
+    button.className = 'pin' + (work.area === 'Tête d’Or' && work.id !== 24 ? ' park' : '') + ([24,25].includes(work.id) ? ' mobile-show' : '');
+    button.textContent = work.id;
+    button.title = work.title;
+    button.setAttribute('aria-label', work.title);
+    button.addEventListener('click', () => onSelect(work.id, true));
+    pins.append(button);
+    return [work.id, button];
+  }));
+  let center = [45.769, 4.839], zoom = 14, origin, accuracy, selected, route = [], stopIds = [];
+  let frame, touched = false;
+  const pool = new Map();
+  const context = canvas.getContext('2d');
+
+  function draw() {
+    frame = null;
+    const w = root.clientWidth, h = root.clientHeight;
+    if (!w || !h) return;
+    const [cx, cy] = project(center, zoom);
+    const left = cx - w / 2, top = cy - h / 2;
+    const visible = new Set();
+    for (let x = Math.floor(left / tileSize); x <= Math.floor((left + w) / tileSize); x++) {
+      for (let y = Math.floor(top / tileSize); y <= Math.floor((top + h) / tileSize); y++) {
+        const key = [zoom,x,y].join('/');
+        visible.add(key);
+        if (!pool.has(key)) {
+          const img = document.createElement('img');
+          img.alt = '';
+          img.draggable = false;
+          img.src = 'https://basemaps.cartocdn.com/dark_all/' + key + '.png';
+          img.addEventListener('error', () => { img.hidden = true; }, {once:true});
+          tiles.append(img);
+          pool.set(key, img);
+        }
+        pool.get(key).style.transform = 'translate(' + Math.round(x * tileSize - left) + 'px,' + Math.round(y * tileSize - top) + 'px)';
+      }
+    }
+    for (const [key,img] of pool) if (!visible.has(key)) { img.remove(); pool.delete(key); }
+    const ratio = Math.min(2, window.devicePixelRatio || 1);
+    if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) {
+      canvas.width = Math.round(w * ratio);
+      canvas.height = Math.round(h * ratio);
+    }
+    context.setTransform(ratio,0,0,ratio,0,0);
+    context.clearRect(0,0,w,h);
+    const screen = point => {
+      const [x,y] = project(point, zoom);
+      return [x-left,y-top];
+    };
+    for (const segment of route) {
+      if (!segment.points.length) continue;
+      context.beginPath();
+      context.lineJoin = 'round';
+      context.lineCap = 'round';
+      segment.points.forEach((point,i) => i ? context.lineTo(...screen(point)) : context.moveTo(...screen(point)));
+      context.strokeStyle = '#1c1830';
+      context.lineWidth = 8;
+      context.setLineDash([]);
+      context.stroke();
+      context.strokeStyle = segment.type === 'transit' ? '#ffa6c8' : '#70e9f3';
+      context.lineWidth = 4;
+      context.setLineDash(segment.estimated ? [5,8] : []);
+      context.stroke();
+      context.setLineDash([]);
+    }
+    if (origin) {
+      const [x,y] = screen(origin);
+      const metersPerPixel = 156543.03392 * Math.cos(origin[0] * Math.PI / 180) / 2 ** zoom;
+      const radius = accuracy ? Math.min(160, accuracy / metersPerPixel) : 0;
+      if (radius > 10) {
+        context.beginPath(); context.arc(x,y,radius,0,Math.PI*2);
+        context.fillStyle = '#63e3ef22'; context.fill();
+        context.strokeStyle = '#63e3ef77'; context.lineWidth = 1; context.stroke();
+      }
+      context.beginPath(); context.arc(x,y,8,0,Math.PI*2);
+      context.fillStyle = '#68e0ee'; context.fill();
+      context.strokeStyle = '#ffffff'; context.lineWidth = 2; context.stroke();
+    }
+    const placed = [];
+    const priority = [...works].sort((a,b) => Number(b.id === selected) - Number(a.id === selected) || Number(stopIds.includes(b.id)) - Number(stopIds.includes(a.id)) || a.id-b.id);
+    for (const work of priority) {
+      const [x,y] = screen(work.p);
+      const button = buttons.get(work.id);
+      if (x < -15 || y < -15 || x > w+15 || y > h+15) { button.hidden = true; continue; }
+      // When locations are close, offset the numbered buttons so each stays selectable.
+      const offsets = [[0,0],[24,-18],[-24,-18],[24,18],[-24,18],[0,32],[0,-32],[39,0],[-39,0],[41,27],[-41,27],[41,-27],[-41,-27],[0,60],[0,-60]];
+      const p = offsets.map(([dx,dy]) => [x+dx,y+dy]).find(([sx,sy]) => placed.every(([px,py]) => Math.hypot(sx-px,sy-py) > 24)) || [x,y];
+      placed.push(p);
+      if (p[0] !== x || p[1] !== y) {
+        context.beginPath(); context.moveTo(x,y); context.lineTo(...p);
+        context.strokeStyle = '#fda4c388'; context.lineWidth = 1; context.stroke();
+      }
+      button.hidden = false;
+      button.style.left = p[0] + 'px';
+      button.style.top = p[1] + 'px';
+      button.classList.toggle('active', work.id === selected);
+      button.classList.toggle('route-stop', stopIds.includes(work.id));
+    }
+  }
+  function refresh() { if (!frame) frame = requestAnimationFrame(draw); }
+  function fit(points, max = 16) {
+    if (!points.length) return;
+    const w = Math.max(100, root.clientWidth - 105), h = Math.max(100, root.clientHeight - 100);
+    zoom = max;
+    let bounds;
+    while (zoom >= 4) {
+      const pixels = points.map(p => project(p, zoom));
+      const xs = pixels.map(p => p[0]), ys = pixels.map(p => p[1]);
+      bounds = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+      if (bounds[2]-bounds[0] <= w && bounds[3]-bounds[1] <= h || zoom === 4) break;
+      zoom--;
+    }
+    center = unproject([(bounds[0]+bounds[2])/2,(bounds[1]+bounds[3])/2], zoom);
+    refresh();
+  }
+  function changeZoom(amount, x = root.clientWidth/2, y = root.clientHeight/2) {
+    touched = true;
+    const next = Math.max(4,Math.min(18,zoom+amount));
+    const dx = x-root.clientWidth/2, dy = y-root.clientHeight/2;
+    const [cx,cy] = project(center,zoom);
+    const anchor = unproject([cx+dx,cy+dy],zoom);
+    const [ax,ay] = project(anchor,next);
+    zoom = next;
+    center = unproject([ax-dx,ay-dy],zoom);
+    refresh();
+  }
+  const pointers = new Map();
+  let spread = 0;
+  root.addEventListener('pointerdown', event => {
+    if (event.target.closest('button') || event.button > 0) return;
+    root.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId, [event.clientX,event.clientY]);
+    if (pointers.size === 2) {
+      const [a,b] = pointers.values(); spread = Math.hypot(a[0]-b[0],a[1]-b[1]);
+    }
+    root.classList.add('dragging');
+    touched = true;
+  });
+  root.addEventListener('pointermove', event => {
+    if (!pointers.has(event.pointerId)) return;
+    const [px,py] = pointers.get(event.pointerId);
+    pointers.set(event.pointerId,[event.clientX,event.clientY]);
+    if (pointers.size === 1) {
+      const [x,y] = project(center,zoom);
+      center = unproject([x+px-event.clientX,y+py-event.clientY],zoom);
+      refresh();
+    }
+    if (pointers.size === 2) {
+      const [a,b] = pointers.values(), current = Math.hypot(a[0]-b[0],a[1]-b[1]);
+      if (spread > 0 && (current / spread > 1.38 || current / spread < .72)) {
+        const rect = root.getBoundingClientRect();
+        changeZoom(current > spread ? 1 : -1,(a[0]+b[0])/2-rect.left,(a[1]+b[1])/2-rect.top);
+        spread = current;
+      }
+    }
+  });
+  function release(event) { pointers.delete(event.pointerId); if (!pointers.size) root.classList.remove('dragging'); }
+  root.addEventListener('pointerup', release);
+  root.addEventListener('pointercancel', release);
+  root.addEventListener('lostpointercapture', release);
+  root.addEventListener('wheel', event => {
+    event.preventDefault();
+    const rect = root.getBoundingClientRect();
+    changeZoom(event.deltaY < 0 ? 1 : -1,event.clientX-rect.left,event.clientY-rect.top);
+  }, {passive:false});
+  new ResizeObserver(() => touched ? refresh() : fit(works.map(w => w.p))).observe(root);
+  return {
+    fit, changeZoom,
+    showOrigin(point, meters, recenter) {
+      origin = point;
+      accuracy = meters;
+      if (recenter && point) { touched = true; center = point; zoom = 15; }
+      refresh();
+    },
+    showSelection(id, point) {
+      selected = id;
+      if (point) { touched = true; center = point; zoom = Math.max(15, zoom); }
+      refresh();
+    },
+    showRoute(segments, ids) {
+      route = segments;
+      stopIds = ids;
+      if (segments.length) {
+        touched = true;
+        fit(segments.flatMap(s => s.points));
+      }
+      refresh();
+    }
+  };
+}
+const parkGate = [45.77486, 4.84946];
+const coordinate = p => p.map(n => n.toFixed(5)).join(',');
+function distance(a, b) {
+  const rad = Math.PI / 180;
+  const h = Math.sin((b[0]-a[0])*rad/2)**2 + Math.cos(a[0]*rad)*Math.cos(b[0]*rad)*Math.sin((b[1]-a[1])*rad/2)**2;
+  return 12742000 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+const isPark = work => work.id >= 19 && work.id <= 23;
+const bridgeClosures = [[45.76750,4.82778],[45.76733,4.82052],[45.76148,4.83009],[45.75722,4.82639]];
+const openBridges = [[45.76652,4.82944],[45.76326,4.83066],[45.75947,4.82870],[45.75192,4.82416]];
+const closedNotes = 'Passerelles fermées et accès filtrés selon la Ville. Suis la signalisation sur place.';
+const inPark = ([lat,lon]) => lat >= 45.7752 && lat <= 45.788 && lon >= 4.848 && lon <= 4.861;
+function legPoints(origin, work) {
+  return isPark(work) && !inPark(origin) ? [origin, parkGate, work.p] : [origin, work.p];
+}
+const destination = (origin, work) => isPark(work) && (!origin || !inPark(origin)) ? parkGate : work.p;
+
+let lastRequest = 0;
+let pending = Promise.resolve();
+const routeCache = new Map();
+function queryFoot(points) {
+  const key = points.map(p => p[1].toFixed(5)+','+p[0].toFixed(5)).join(';');
+  if (routeCache.has(key)) return Promise.resolve(routeCache.get(key));
+  const result = pending.then(async () => {
+    await new Promise(resolve => setTimeout(resolve, Math.max(0, 1050 - (Date.now() - lastRequest))));
+    lastRequest = Date.now();
+    const response = await fetch('https://routing.openstreetmap.de/routed-foot/route/v1/driving/' + key + '?overview=full&geometries=geojson&steps=false', {signal:AbortSignal.timeout(6000), referrerPolicy:'strict-origin-when-cross-origin'});
+    if (!response.ok) throw new Error('Service piéton indisponible');
+    const data = (await response.json()).routes?.[0];
+    if (!data) throw new Error('Trajet indisponible');
+    const path = {points:data.geometry.coordinates.map(([lon,lat]) => [lat,lon]), meters:data.distance, minutes:data.duration/60};
+    if (routeCache.size > 60) routeCache.clear();
+    routeCache.set(key,path);
+    return path;
+  });
+  pending = result.catch(() => {});
+  return result;
+}
+function nearClosedBridge(points) {
+  return bridgeClosures.some(bridge => points.some((point,i) => {
+    if (!i) return false;
+    const prev = points[i-1];
+    const x = (point[1]-prev[1])*.7, y = point[0]-prev[0];
+    const dx = (bridge[1]-prev[1])*.7, dy = bridge[0]-prev[0];
+    const t = Math.max(0,Math.min(1,(x*dx+y*dy)/(x*x+y*y || 1)));
+    return Math.hypot(dx-t*x,dy-t*y)*111200 < 27;
+  }));
+}
+function safeWaypoints(stops) {
+  const safe = [stops[0]];
+  for(let i=1;i<stops.length;i++) {
+    const from = stops[i-1], to = stops[i];
+    // Pick a bridge open to pedestrians when a straight segment crosses the Saône.
+    const river = lat => lat > 45.766 ? 4.8296-(lat-45.766)*.67 : 4.8298-(lat-45.761)**2*120;
+    const across = (from[1]-river(from[0])) * (to[1]-river(to[0])) < 0;
+    if (across && from[1] < 4.837 && to[1] < 4.837 && Math.abs(from[1]-to[1]) > .001) {
+      const best = [...openBridges].sort((a,b) => distance(a,from)+distance(a,to)-distance(b,from)-distance(b,to))[0];
+      safe.push(best);
+    }
+    safe.push(to);
+  }
+  return safe;
+}
+async function walkingPath(stops) {
+  let path;
+  try {
+    path = await queryFoot(stops);
+  } catch {
+    return {type:'walk', points:stops, estimated:true, unavailable:true};
+  }
+  try {
+    let via = [];
+    if (nearClosedBridge(path.points)) {
+      const safe = safeWaypoints(stops);
+      if (safe.length === stops.length) throw new Error('Passerelle fermée');
+      path = await queryFoot(safe);
+      via = safe.slice(1,-1).filter(p => !stops.includes(p));
+      if (nearClosedBridge(path.points)) throw new Error('Passerelle fermée');
+    }
+    return {type:'walk', ...path,via};
+  } catch {
+    return {type:'walk', points:stops, estimated:true};
+  }
+}
+function walkEstimate(a,b) {
+  const path = safeWaypoints([a,b]);
+  return path.slice(1).reduce((sum,p,i) => sum + distance(path[i],p),0) / 70 * 1.18;
+}
+const station = (name,lat,lon) => ({name,p:[lat,lon]});
+const bellecour = station('Bellecour',45.75782,4.83422);
+const vieux = station('Vieux Lyon',45.75950,4.82627);
+const saxe = station('Saxe–Gambetta',45.75361,4.84693);
+const charpennes = station('Charpennes',45.77099,4.86321);
+const lines = [
+  {id:'A', wait:6, step:2, stops:[
+    station('Perrache',45.74979,4.82668),station('Ampère – Victor Hugo',45.75331,4.82937),bellecour,
+    station('Cordeliers',45.76375,4.83547),station('Hôtel de Ville – Louis Pradel',45.76757,4.83648),
+    station('Foch',45.76884,4.84439),station('Masséna',45.76952,4.85378),charpennes,
+    station('République – Villeurbanne',45.77068,4.87418),station('Gratte-Ciel',45.76992,4.88244),
+    station('Flachet',45.76794,4.89039),station('Cusset',45.76599,4.90148),station('Laurent Bonnevay',45.76410,4.90968),station('Vaulx-en-Velin La Soie',45.76137,4.92166)]},
+  {id:'B', wait:6, step:2.4, stops:[
+    charpennes,station('Brotteaux',45.76688,4.85847),station('Gare Part-Dieu – Vivier Merle',45.76057,4.85855),
+    station('Place Guichard',45.75949,4.84737),saxe,station('Jean Macé',45.74582,4.84234),
+    station('Place Jean Jaurès',45.73775,4.83752),station('Debourg',45.73126,4.83322),station('Stade de Gerland',45.72717,4.83009),
+    station('Gare d’Oullins',45.71702,4.81425),station('Oullins Centre',45.71390,4.80643),station('Saint-Genis-Laval Hôpital Lyon Sud',45.69948,4.79787)]},
+  {id:'D', wait:6, step:2.2, stops:[
+    station('Gare de Vaise',45.78058,4.80504),station('Valmy',45.77552,4.80550),station('Gorge de Loup',45.76634,4.80558),
+    vieux,bellecour,station('Guillotière',45.75581,4.84297),saxe,station('Garibaldi',45.75148,4.85373),
+    station('Sans Souci',45.74796,4.86521),station('Monplaisir – Lumière',45.74578,4.87174),station('Grange Blanche',45.74359,4.87895),
+    station('Laënnec',45.73897,4.88641),station('Mermoz–Pinel',45.73091,4.88787),station('Parilly',45.71998,4.88732),station('Gare de Vénissieux',45.70531,4.88756)]},
+  {id:'F2', wait:8, step:3, stops:[vieux, station('Fourvière',45.76198,4.82081)]},
+  {id:'F1', wait:8, step:3, stops:[vieux,station('Minimes – Théâtres Romains',45.75793,4.82150),station('Saint-Just',45.75591,4.81546)]},
+  {id:'T3', wait:8, step:3, stops:[station('Gare Part-Dieu – Villette',45.76088,4.86229),station('Dauphiné – Lacassagne',45.75245,4.87113),station('Reconnaissance – Balzac',45.75269,4.88733),station('Gare de Villeurbanne',45.75448,4.89944),station('Bel Air – Les Brosses',45.75608,4.91263),station('Vaulx-en-Velin La Soie',45.76137,4.92166)]}
+];
+function ride(line, from, to) {
+  const a = line.stops.indexOf(from), b = line.stops.indexOf(to);
+  const stops = line.stops.slice(Math.min(a,b),Math.max(a,b)+1);
+  if(a>b) stops.reverse();
+  return {line:line.id, from, to, stops, direction:line.stops[b>a ? line.stops.length-1 : 0].name, minutes:line.wait+line.step*Math.abs(a-b)};
+}
+function estimateLeg(origin, work, mode, day) {
+  const path = legPoints(origin,work), end = path[1];
+  const extra = path.length === 3 ? walkEstimate(end,work.p) : 0;
+  let best = {minutes:walkEstimate(origin,end)+extra, path, rides:[]};
+  if (mode === 'walk') return best;
+  const active = day === 5 ? lines.filter(line => line.id !== 'B') : lines;
+  const pace = (point, stop) => walkEstimate(point,stop.p);
+  const near = (line, point, limit = 3) => [...line.stops].sort((a,b) => pace(point,a)-pace(point,b)).slice(0,limit);
+  const assess = rides => {
+    const a = rides[0].from, b = rides[rides.length-1].to;
+    const cost = pace(origin,a) + pace(end,b) + extra + rides.reduce((time,r) => time+r.minutes, 0)
+      + (rides.length === 2 ? 2 + walkEstimate(rides[0].to.p,rides[1].from.p) : 0);
+    if (cost < best.minutes) best = {minutes:cost, path, rides};
+  };
+  for (const first of active) {
+    for (const from of near(first,origin)) for (const to of near(first,end)) if (from !== to) assess([ride(first,from,to)]);
+    for (const second of active) {
+      if (first === second) continue;
+      for (const at of first.stops) for (const next of second.stops) {
+        const transfer = at.name === next.name || (at.name.includes('Part-Dieu') && next.name.includes('Part-Dieu'));
+        if (!transfer) continue;
+        for (const from of near(first,origin,2)) for (const to of near(second,end,2)) {
+          if (from !== at && to !== next) assess([ride(first,from,at),ride(second,next,to)]);
+        }
+      }
+    }
+  }
+  return best;
+}
+function optimizeOrder(origin, candidates, mode, day, count = candidates.length) {
+  const memo = new Map();
+  function cost(a,b) {
+    const key = a.id+'-'+b.id;
+    if(!memo.has(key)) memo.set(key,estimateLeg(a.p,b,mode,day).minutes);
+    return memo.get(key);
+  }
+  function time(items) {
+    return items.reduce((sum,w,i) => sum + cost(i ? items[i-1] : {id:0,p:origin},w),0);
+  }
+  const route = [], remaining = [...candidates];
+  while(route.length < count && remaining.length) {
+    const current = route.at(-1) || {id:0,p:origin};
+    remaining.sort((a,b) => cost(current,a)-cost(current,b));
+    route.push(remaining.shift());
+  }
+  let best = route;
+  for(let pass=0;pass<3;pass++) {
+    let improvement = best;
+    let score = time(best);
+    for(let i=0;i<best.length;i++) for(let j=i+1;j<best.length;j++) {
+      const proposal = [...best.slice(0,i),...best.slice(i,j+1).reverse(),...best.slice(j+1)];
+      const total = time(proposal);
+      if(total+.02<score) { improvement=proposal; score=total; }
+    }
+    if(improvement===best) break;
+    best=improvement;
+  }
+  return best;
+}
+function schematic(leg) {
+  const [start,...rest] = leg.path;
+  const parts = [];
+  let point = start;
+  for (const r of leg.rides) {
+    parts.push({type:'walk',points:[point,r.from.p],estimated:true});
+    parts.push({type:'transit',points:r.stops.map(s=>s.p),estimated:true});
+    point = r.to.p;
+  }
+  parts.push({type:'walk',points:[point,...rest],estimated:true});
+  return parts;
+}
+
+const $ = id => document.getElementById(id);
+const byId = new Map(works.map(w => [w.id,w]));
+const tcl = 'https://www.tcl.fr/fete-des-lumieres-avec-tcl-2026/le-reseau-tcl-sadapte-pendant-la-fete-des-lumieres';
+const official = 'https://www.fetedeslumieres.lyon.fr/fr/oeuvre/';
+const manual = [
+  ['Bellecour',[45.75782,4.83422]],
+  ['Gare Part-Dieu',[45.76057,4.85855]],
+  ['Hôtel de Ville',[45.76757,4.83648]],
+  ['Vieux Lyon',[45.75950,4.82627]],
+  ['Perrache',[45.74979,4.82668]],
+  ['Masséna',[45.76952,4.85378]],
+  ['Porte Tête d’Or',[45.77486,4.84946]],
+  ['Rue de la Charité',[45.75364,4.83056]],
+  ...works.map(w => [w.title,w.p])
+];
+for(const [i,[name]] of manual.entries()) $('start').add(new Option(name,String(i)));
+let saved = [];
+try {
+  const values = JSON.parse(localStorage.getItem('lyon-2026-tour') || '[]');
+  if(Array.isArray(values)) saved = [...new Set(values.filter(id => byId.has(id)))];
+} catch {}
+const state = {tab:'near', origin:null, accuracy:0, mode:'walk', day:5, saved, selected:null, activePlan:null, index:0, watch:null};
+let revision = 0;
+const date = new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date());
+const dateParts = Object.fromEntries(date.map(x => [x.type,+x.value]));
+if(dateParts.year === 2026 && dateParts.month === 12 && dateParts.day >= 5 && dateParts.day <= 8) state.day = dateParts.day;
+$('day').value = state.day;
+const map = createMap($('map'),works,selectWork);
+const compact = () => matchMedia('(max-width:760px)').matches;
+const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
+const meters = value => value < 1000 ? Math.max(10, Math.round(value/10)*10) + ' m' : (value/1000).toLocaleString('fr-FR',{maximumFractionDigits:1,minimumFractionDigits:1})+' km';
+const mins = value => Math.max(1,Math.round(value))+' min';
+
+function schedule(work) {
+  switch(work.id) {
+    case 2: return 'Du 2 au 13 décembre · 10 h 30–17 h. Prévois cette visite en journée.';
+    case 13: return 'Installée du 4 décembre au 3 janvier, le long de la rue de la République.';
+    case 24: return 'Déambulation · 4 passages par soir. Le repère indique la zone de passage.';
+    case 25: return 'Déambulation · 2 passages par soir sur les quais de Saône. Le repère indique le secteur.';
+    case 26: return 'Du 5 au 7 décembre. Aucun spectacle à la basilique le mardi 8.';
+    case 27: return 'Du 5 au 8 décembre · 10 h–21 h. Inscription requise sur la fiche officielle.';
+    default: {
+      if(isPark(work)) return 'Entrée par la Porte Tête d’Or. Vise une arrivée avant ' + (state.day===6?'21 h':'22 h') + ' et vérifie l’accès officiel du jour.';
+      return state.day===6 ? 'Cette soirée · 18 h–22 h.' : 'Cette soirée · 19 h–23 h.';
+    }
+  }
+}
+function item(work) {
+  const inTour = state.saved.includes(work.id);
+  const d = state.origin ? '<span class="distance" data-distance="'+work.id+'">'+meters(distance(state.origin,work.p))+'</span>' : '<span class="distance" data-distance="'+work.id+'"></span>';
+  return '<div class="item'+(state.selected===work.id?' current':'')+'"><button class="item-main" data-select="'+work.id+'"><span class="number">'+work.id+'</span><span><strong>'+work.title+'</strong><small>'+work.place+'</small></span>'+d+'</button><button class="item-action" aria-pressed="'+inTour+'" aria-label="'+(inTour?'Retirer ':'Ajouter ')+work.title+' '+(inTour?'de':'à')+' ma tournée" data-toggle="'+work.id+'">'+(inTour?'✓':'+')+'</button></div>';
+}
+let displayed = '';
+function renderList() {
+  $('count').hidden = state.saved.length === 0;
+  $('count').textContent = state.saved.length;
+  for(const name of ['near','all','tour']) $(name+'-tab').setAttribute('aria-pressed',String(state.tab===name));
+  const q = normalize($('search').value.trim());
+  $('search').hidden = state.tab !== 'all';
+  $('list-title').textContent = {near:'Les œuvres autour de toi',all:'Le programme',tour:'Tes étapes sélectionnées'}[state.tab];
+  let list = state.tab==='tour' ? state.saved.map(id=>byId.get(id)) : [...works];
+  if(state.tab==='near') {
+    if(state.origin) list.sort((a,b) => distance(state.origin,a.p)-distance(state.origin,b.p));
+    list = list.slice(0,6);
+  }
+  if(state.tab==='all' && q) list = list.filter(w => normalize(w.title+' '+w.place+' '+w.area+' '+w.id).includes(q));
+  $('list-sub').textContent = state.origin && list.length ? 'À vol d’oiseau' : list.length ? list.length + ' œuvres' : '';
+  const signature = [state.tab,state.selected,list.map(w=>w.id),state.saved].join('|');
+  if(signature !== displayed) {
+    displayed = signature;
+    const message = state.tab==='tour' ? 'Ajoute des œuvres avec + ou lance une tournée automatique.' : 'Aucune œuvre trouvée.';
+    $('list').innerHTML = list.length ? list.map(item).join('') : '<p class="empty">'+message+'</p>';
+  }
+  for(const el of $('list').querySelectorAll('[data-distance]')) {
+    el.textContent = state.origin ? meters(distance(state.origin,byId.get(+el.dataset.distance).p)) : '';
+  }
+}
+function googleLink(from, to, mode, via = []) {
+  const params = new URLSearchParams({api:'1',destination:coordinate(to),travelmode:mode==='walk'?'walking':'transit'});
+  if(from) params.set('origin',coordinate(from));
+  if(via.length && mode==='walk') params.set('waypoints',via.slice(0,3).map(coordinate).join('|'));
+  if(mode==='walk') params.set('dir_action','navigate');
+  return 'https://www.google.com/maps/dir/?'+params;
+}
+function renderSelection() {
+  const work = byId.get(state.selected);
+  $('selection').hidden = !work;
+  if(!work) return;
+  const added = state.saved.includes(work.id);
+  const dest = destination(state.origin,work);
+  const entry = dest !== work.p;
+  $('selection').innerHTML =
+    '<div class="selection-head"><div><p class="kicker">ŒUVRE '+work.id+'</p><h3>'+work.title+'</h3></div><button class="close" data-close aria-label="Fermer la fiche">×</button></div>'+
+    '<p>'+work.place+'</p><p>'+schedule(work)+'</p>'+
+    '<a class="official" target="_blank" rel="noopener" href="'+official+work.slug+'?edition=2596">Fiche officielle</a>'+
+    '<div class="actions"><button class="secondary" data-route="'+work.id+'">Voir le trajet</button>'+
+    '<button class="secondary" data-toggle="'+work.id+'">'+(added?'Retirer de ma tournée':'Ajouter à ma tournée')+'</button>'+
+    '<a id="direct-guide" href="'+googleLink(state.origin,dest,state.mode)+'" target="_blank" rel="noopener">Guidage '+(entry?'vers l’entrée du parc':'Google Maps')+'</a></div>';
+}
+function selectWork(id, marker = false) {
+  state.selected = id;
+  map.showSelection(id,marker ? null : byId.get(id).p);
+  renderSelection();
+  renderList();
+  if(marker && compact()) $('selection').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function toggle(id) {
+  if(state.saved.includes(id)) state.saved = state.saved.filter(value => value!==id);
+  else state.saved = [...state.saved,id];
+  try { localStorage.setItem('lyon-2026-tour',JSON.stringify(state.saved)); } catch {}
+  if(state.activePlan?.tour && !state.activePlan.auto) resetPlan('La sélection a changé. Relance le calcul pour mettre à jour ta tournée.');
+  renderList();
+  renderSelection();
+}
+function resetPlan(message = '') {
+  revision++;
+  state.activePlan = null;
+  map.showRoute([],[]);
+  $('optimize').disabled = false;
+  $('plan').hidden = !message;
+  $('plan').innerHTML = message ? '<p class="note">'+message+'</p>' : '';
+}
+function setOrigin(point, accuracy, recenter) {
+  state.origin = point;
+  state.accuracy = accuracy;
+  map.showOrigin(point,accuracy,recenter);
+  renderList();
+  const work = byId.get(state.selected), guide = $('direct-guide');
+  if(work && guide) {
+    const dest = destination(point,work);
+    guide.href = googleLink(point,dest,state.mode);
+    guide.textContent = dest === work.p ? 'Guidage Google Maps' : 'Guidage vers l’entrée du parc';
+  }
+}
+function stopGps() {
+  if(state.watch!==null) navigator.geolocation.clearWatch(state.watch);
+  state.watch = null;
+  $('locate-label').textContent = 'Activer ma position';
+}
+let centerNext = false;
+function locate() {
+  if(state.watch!==null) {
+    if(state.origin) map.showOrigin(state.origin,state.accuracy,true);
+    else centerNext = true;
+    return;
+  }
+  if(!navigator.geolocation || !window.isSecureContext) {
+    $('gps-status').textContent = 'GPS indisponible ici. Choisis un point de départ.';
+    $('start').parentElement.open = true;
+    return;
+  }
+  centerNext = true;
+  $('gps-status').textContent = 'Recherche de ta position…';
+  state.watch = navigator.geolocation.watchPosition(({coords}) => {
+    const point = [coords.latitude,coords.longitude];
+    $('start').value = '';
+    $('locate-label').textContent = 'Recentrer sur moi';
+    $('gps-status').textContent = distance(point,[45.765,4.842]) > 20000
+      ? 'Tu es à plus de 20 km de Lyon. Choisis un départ à Lyon pour préparer ta visite.'
+      : (coords.accuracy > 150 ? 'GPS actif · position approximative' : 'GPS actif · position actualisée') + ' (± ' + Math.round(coords.accuracy) + ' m).';
+    setOrigin(point,coords.accuracy,centerNext && distance(point,[45.765,4.842]) < 20000);
+    centerNext = false;
+  }, error => {
+    if(error.code === 1) {
+      stopGps();
+      $('gps-status').textContent = 'Position refusée. Autorise la localisation dans ton navigateur ou choisis un départ.';
+    } else if (state.origin && $('start').value === '') {
+      $('gps-status').textContent = 'GPS momentanément indisponible · dernière position connue affichée.';
+      return;
+    } else {
+      stopGps();
+      $('gps-status').textContent = 'Position indisponible. Réessaie ou choisis un point de départ.';
+    }
+    $('start').parentElement.open = true;
+  }, {enableHighAccuracy:true,maximumAge:6000,timeout:14000});
+}
+
+function showPlan(plan, segments, legs) {
+  state.activePlan = plan;
+  map.showRoute(segments,plan.stops.map(w=>w.id));
+  const {stops,tour,mode,from} = plan;
+  const total = legs.reduce((time,leg)=>time+leg.minutes,0);
+  const exact = mode==='walk' && segments.every(part => !part.estimated);
+  const active = stops[state.index];
+  const leg = legs[state.index];
+  const start = state.index ? stops[state.index-1].p : from;
+  const end = destination(start,active);
+  const amount = exact ? mins(segments.reduce((time,s)=>time+s.minutes,0))+' · '+meters(segments.reduce((d,s)=>d+s.meters,0)) : 'Environ '+mins(total)+' de déplacement';
+  const transport = leg.rides.length ? leg.rides.map(r => '<p><b>'+r.line+'</b> · '+r.from.name+' → '+r.to.name+'<br>Direction '+r.direction+'</p>').join('') : mode==='transit' ? '<p>La marche est estimée plus rapide sur cette étape.</p>' : '';
+  const access = end !== active.p ? '<p>Le guidage mène à la Porte Tête d’Or. Poursuis ensuite dans le parc jusqu’à l’œuvre.</p>' : '';
+  const via = mode==='walk' && end===active.p ? segments[state.index]?.via || [] : [];
+  const guide = googleLink(state.index===0 && state.watch!==null ? null : start,end,mode==='transit' && leg.rides.length ? 'transit':'walk',via);
+  $('plan').hidden = false;
+  $('plan').innerHTML =
+    '<span class="plan-label">'+(tour?'Tournée · '+stops.length+' étape'+(stops.length>1?'s':''):'Trajet vers l’œuvre')+'</span>'+
+    '<p><b>'+amount+'</b> · hors temps de visite</p>'+
+    (tour ? '<ol class="plan-order">'+stops.map((w,i)=>'<li><button class="link-button" data-step="'+i+'"'+(i===state.index?' aria-current="step"':'')+'>'+w.title+(i===state.index?' · étape active':'')+'</button></li>').join('')+'</ol>' : '')+
+    transport+access+
+    '<p class="note">'+(mode==='transit'
+      ? 'Aperçu estimé sur les métros A, B et D, les funiculaires et le T3. Le trait pointillé relie les repères. Vérifie les prochains départs sur TCL.'
+      : exact ? closedNotes : 'Tracé détaillé indisponible sur au moins une étape. Les pointillés relient les repères. '+closedNotes)+'</p>'+
+    '<div class="actions"><a class="main-action" href="'+guide+'" target="_blank" rel="noopener">'+(tour?'Guider cette étape':'Démarrer le guidage')+'</a>'+
+    (mode==='transit'?'<a href="'+tcl+'" target="_blank" rel="noopener">Vérifier sur TCL</a>':'')+
+    (tour && state.index+1<stops.length?'<button class="secondary" data-step="'+(state.index+1)+'">Étape suivante</button>':'')+'</div>';
+}
+async function calculate(stops, tour, auto = false) {
+  if(!state.origin || distance(state.origin,[45.765,4.842])>20000) {
+    $('start').parentElement.open = true;
+    $('gps-status').textContent = 'Active le GPS à Lyon ou sélectionne un départ pour calculer le trajet.';
+    $('locate').focus();
+    return;
+  }
+  if(!stops.length) { resetPlan('Aucune œuvre disponible dans cette sélection pour la soirée du 8 décembre.'); return; }
+  const token = ++revision;
+  state.activePlan = null;
+  state.index = 0;
+  const from = state.origin;
+  const {mode,day} = state;
+  $('optimize').disabled = true;
+  $('plan').hidden = false;
+  $('plan').innerHTML = '<p>Calcul du parcours…</p>';
+  const plan = {stops,mode,from,tour,auto};
+  const legs = stops.map((work,i) => estimateLeg(i?stops[i-1].p:from,work,mode,day));
+  let segments = legs.flatMap(schematic);
+  if(mode==='walk') {
+    segments = [];
+    let serviceUnavailable = false;
+    for(const leg of legs) {
+      if(token!==revision) return;
+      const path = serviceUnavailable || leg.path.every(p=>distance(leg.path[0],p)<5)
+        ? {type:'walk',points:leg.path,estimated:true}
+        : await walkingPath(leg.path);
+      if(path.estimated && path.unavailable) serviceUnavailable = true;
+      segments.push(path);
+    }
+  }
+  if(token!==revision) return;
+  plan.segments = segments;
+  plan.legs = legs;
+  $('optimize').disabled = false;
+  showPlan(plan,segments,legs);
+  if(compact()) $('plan').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function suggest() {
+  if(!state.origin || distance(state.origin,[45.765,4.842])>20000) { calculate([],true); return; }
+  const custom = state.saved.length>0;
+  const candidates = (custom ? state.saved.map(id=>byId.get(id)) : works.filter(w=>![2,24,25,27].includes(w.id))).filter(w=>state.day!==8 || w.id!==26);
+  const stops = optimizeOrder(state.origin,candidates,state.mode,state.day,custom ? candidates.length : 4);
+  calculate(stops,true,!custom);
+}
+for(const tab of ['near','all','tour']) $(tab+'-tab').addEventListener('click', () => { state.tab = tab; renderList(); });
+$('search').addEventListener('input',renderList);
+$('locate').addEventListener('click',locate);
+$('start').addEventListener('change',() => {
+  stopGps();
+  const option = $('start').value;
+  if(option==='') {
+    setOrigin(null,0,false);
+    $('gps-status').textContent = 'Active le GPS pour classer les œuvres autour de toi.';
+  } else {
+    const [name,point] = manual[Number(option)];
+    setOrigin(point,0,true);
+    $('gps-status').textContent = 'Départ choisi · '+name;
+  }
+  resetPlan();
+});
+$('zoom-in').addEventListener('click',()=>map.changeZoom(1));
+$('zoom-out').addEventListener('click',()=>map.changeZoom(-1));
+$('overview').addEventListener('click',()=>map.fit(works.map(w=>w.p)));
+$('optimize').addEventListener('click',suggest);
+$('day').addEventListener('change',() => { state.day = +$('day').value; resetPlan(); renderSelection(); });
+for(const input of document.querySelectorAll('[name="mode"]')) input.addEventListener('change', () => { state.mode = input.value; resetPlan(); renderSelection(); });
+document.querySelector('.panel-body').addEventListener('click',event => {
+  const button = event.target.closest('button');
+  if(!button) return;
+  const {select,toggle:toggleId,route,step,close} = button.dataset;
+  if(select) selectWork(+select);
+  if(toggleId) toggle(+toggleId);
+  if(route) {
+    const work = byId.get(+route);
+    if(work.id===26 && state.day===8) { resetPlan('Cette œuvre n’est pas projetée le mardi 8 décembre. Choisis une autre soirée.'); return; }
+    calculate([work],false);
+  }
+  if(step!==undefined && state.activePlan) {
+    const plan = state.activePlan;
+    state.index = Number(step);
+    map.showSelection(plan.stops[state.index].id,null);
+    showPlan(plan,plan.segments,plan.legs);
+  }
+  if(close!==undefined) { state.selected = null; map.showSelection(null,null); renderSelection(); renderList(); }
+});
+renderList();
+</script>
+</body>
+</html>
