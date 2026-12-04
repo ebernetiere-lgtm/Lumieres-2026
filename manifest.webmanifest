@@ -1,0 +1,17 @@
+{
+  "name": "Lyon en Lumières · Carte des œuvres 2026",
+  "short_name": "Lyon Lumières",
+  "description": "Œuvres de la Fête des Lumières 2026 à Lyon : carte, GPS, parcours à pied ou avec TCL.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#131221",
+  "theme_color": "#131221",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
